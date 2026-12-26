@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Genie — Twiggy</title>
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">🧞</span>
+    <span class="brand-word">Genie</span>
+    <span class="brand-sub">by Twiggy</span>
+  </div>
+  <div class="profile-chip" id="profileChip" hidden>
+    <span id="profileCity">—</span>
+    <span class="dot">·</span>
+    <span id="profileDiet" class="diet-tag">—</span>
+    <span id="profileAllergens"></span>
+  </div>
+  <div class="topbar-actions">
+    <button id="newChatBtn" class="ghost-btn" hidden>New chat</button>
+    <button id="signOutBtn" class="ghost-btn" hidden>Switch profile</button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- Onboarding: pick a profile before Genie can place orders on your behalf -->
+  <section id="onboard" class="onboard">
+    <div class="onboard-card">
+      <h1>Tell Genie who's ordering.</h1>
+      <p class="muted">Twiggy enforces diet and allergen safety in the backend itself — not just in what you tell the chat — so this profile is what actually gets checked on every dish.</p>
+
+      <form id="profileForm">
+        <label class="field">
+          <span>City</span>
+          <select name="city" required>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Pune">Pune</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Diet</span>
+          <select name="diet" required>
+            <option value="veg">Vegetarian</option>
+            <option value="jain">Jain</option>
+            <option value="eggetarian">Eggetarian</option>
+            <option value="nonveg">Non-vegetarian</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Allergens (comma separated, optional)</span>
+          <input type="text" name="allergens" placeholder="peanut, shellfish" />
+        </label>
+
+        <label class="field">
+          <span>Budget per order (₹)</span>
+          <input type="number" name="budget" value="500" min="50" step="10" />
+        </label>
+
+        <button type="submit" class="primary-btn">Start ordering as a test user</button>
+      </form>
+      <p class="fine-print">This calls <code>POST /api/eval/token</code> and creates a fresh user — the same contract Twiggy's automated graders use. Prefer a real account? <button id="showSignup" class="link-btn">Sign up / log in instead</button></p>
+    </div>
+
+    <form id="authForm" class="onboard-card" hidden>
+      <h1 id="authTitle">Create an account</h1>
+      <label class="field"><span>Name</span><input name="name" type="text" /></label>
+      <label class="field"><span>Email</span><input name="email" type="email" required /></label>
+      <label class="field"><span>Password</span><input name="password" type="password" required /></label>
+      <div id="signupOnlyFields">
+        <label class="field">
+          <span>City</span>
+          <select name="city">
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Pune">Pune</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Diet</span>
+          <select name="diet">
+            <option value="veg">Vegetarian</option>
+            <option value="jain">Jain</option>
+            <option value="eggetarian">Eggetarian</option>
+            <option value="nonveg">Non-vegetarian</option>
+          </select>
+        </label>
+        <label class="field"><span>Allergens (comma separated)</span><input name="allergens" type="text" /></label>
+        <label class="field"><span>Budget per order (₹)</span><input name="budget" type="number" value="500" /></label>
+      </div>
+      <button type="submit" class="primary-btn" id="authSubmit">Create account</button>
+      <p class="fine-print"><button type="button" id="toggleAuthMode" class="link-btn">Already have an account? Log in</button> · <button type="button" id="backToEval" class="link-btn">Back</button></p>
+    </form>
+  </section>
+
+  <!-- Main chat workspace -->
+  <section id="workspace" class="workspace" hidden>
+    <div class="chat-pane">
+      <div id="chatLog" class="chat-log">
+        <div class="chat-row assistant">
+          <div class="bubble assistant">
+            Hey, I'm Genie. Tell me what you're in the mood for — spice level, budget, how fast you need it, anything you're avoiding. I'll search, build your cart, and always check with you before placing anything.
+          </div>
+        </div>
+      </div>
+      <form id="chatForm" class="chat-input-row">
+        <input id="chatInput" type="text" placeholder="order something spicy under ₹300, no peanuts…" autocomplete="off" />
+        <button type="submit" class="primary-btn" id="sendBtn">Send</button>
+      </form>
+    </div>
+
+    <aside class="side-pane">
+      <div class="panel">
+        <h2>Cart</h2>
+        <div id="cartBody" class="cart-body">
+          <p class="muted small">Nothing yet — ask Genie for something.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Orders</h2>
+        <div id="ordersBody" class="orders-body">
+          <p class="muted small">No orders this session.</p>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+</main>
+
+<script src="chat.js"></script>
+</body>
+</html>

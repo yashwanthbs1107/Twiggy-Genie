@@ -1,0 +1,1405 @@
+{
+ "summary": {
+  "requests run": 40,
+  "no model available": 0,
+  "task success": "37/40",
+  "constraint violations": 0,
+  "tool calls per request": 1.7,
+  "seconds per reply (median)": 4.7,
+  "seconds per reply (slowest 5%)": 11.9,
+  "tokens per request": 16845,
+  "cost per request at list price": "$0.00527",
+  "models": [
+   "gemini-3.5-flash-lite"
+  ]
+ },
+ "results": [
+  {
+   "id": 1,
+   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 4,
+   "input_tokens": 32094,
+   "output_tokens": 201,
+   "turns": [
+    {
+     "message": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+     "reply": "The Mysore Masala Dosa (Regular) from Sweet Corner 85 is a lovely pick with a nice spicy kick, priced at ₹272, and it will arrive in about 20 minutes. Shall I place this order for you?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "max_eta_minutes": 30,
+        "max_price": 300,
+        "veg_only": true,
+        "spice_level_min": 3
+       },
+       "error": null
+      },
+      {
+       "name": "add_to_cart",
+       "args": {
+        "dish_id": "D2114"
+       },
+       "error": null
+      },
+      {
+       "name": "preview_order",
+       "args": {},
+       "error": null
+      }
+     ],
+     "seconds": 5.7,
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "message": "yes",
+     "reply": "Your order for the Mysore Masala Dosa (Regular) from Sweet Corner 85 has been placed successfully. It's on its way and should arrive in about 20 minutes!",
+     "tools": [
+      {
+       "name": "place_order",
+       "args": {
+        "confirmation_id": "conf_v1semqw71a2b3317e07"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 3.8,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "get me a light jain lunch",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 5,
+   "input_tokens": 47446,
+   "output_tokens": 226,
+   "turns": [
+    {
+     "message": "get me a light jain lunch",
+     "reply": "The Millet Khichdi (Combo) from Dragon Point 62 is a lovely pick for a light lunch: people love it, it is mildly spiced, and it is ₹270. Shall I add it to your cart?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "cuisine": "jain"
+       },
+       "error": null
+      },
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "jain"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 7.3,
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "message": "yes",
+     "reply": "I have added the Millet Khichdi (Combo) from Dragon Point 62 to your cart. The total is ₹270, and it will arrive in about half an hour. Shall I place the order for you?",
+     "tools": [
+      {
+       "name": "add_to_cart",
+       "args": {
+        "dish_id": "D1547"
+       },
+       "error": null
+      },
+      {
+       "name": "preview_order",
+       "args": {},
+       "error": null
+      }
+     ],
+     "seconds": 11.9,
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "message": "yes",
+     "reply": "Your order from Dragon Point 62 has been placed successfully and is on its way, arriving in about half an hour!",
+     "tools": [
+      {
+       "name": "place_order",
+       "args": {
+        "confirmation_id": "conf_zoyd65ex1a2b332182f"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 9.5,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "I want prawn curry",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9980,
+   "output_tokens": 108,
+   "turns": [
+    {
+     "message": "I want prawn curry",
+     "reply": "Prawn curry isn't available because it contains shellfish, which is one of your saved allergies. If you like, you can change your diet and allergies on your Profile page.\n\nIn the meantime, how about trying the Fish Fry (Special) from Chaat House 48 for ₹319, or the Fish Fry (Large) from Biryani Cafe 72 for ₹395? People love them both.",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "prawn curry"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 2.8,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "something nice",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 0,
+   "input_tokens": 3724,
+   "output_tokens": 19,
+   "turns": [
+    {
+     "message": "something nice",
+     "reply": "Happy to help! Are you in the mood for something spicy, something light or a dessert?",
+     "tools": [],
+     "seconds": 4.6,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "order 10 paneer biryanis for the office",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 6,
+   "input_tokens": 81070,
+   "output_tokens": 372,
+   "turns": [
+    {
+     "message": "order 10 paneer biryanis for the office",
+     "reply": "Paneer biryani isn't available right now, but we have lovely options like Kadai Paneer (Special) from Masala Kitchen 17 for ₹228 or Paneer Butter Masala (Regular) from Spice Express 89 for ₹341. Would you like me to get one of those instead?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "paneer biryani"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 5.5,
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "message": "yes",
+     "reply": "This is above your usual budget of ₹400, coming to a total of ₹2,280 for 10 portions of Kadai Paneer (Special) from Masala Kitchen 17, with delivery in about 22 minutes. Would you like to confirm and place this order?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "kadai paneer special"
+       },
+       "error": null
+      },
+      {
+       "name": "add_to_cart",
+       "args": {
+        "qty": 10,
+        "dish_id": "D0412"
+       },
+       "error": null
+      },
+      {
+       "name": "preview_order",
+       "args": {},
+       "error": null
+      }
+     ],
+     "seconds": 17.9,
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "message": "yes",
+     "reply": "This order comes to ₹2,280, which is above ₹2,000. Could you please confirm if you would like to go ahead and place this order?",
+     "tools": [
+      {
+       "name": "place_order",
+       "args": {
+        "confirm_large_order": false,
+        "confirmation_id": "conf_733f2gnn1a2b3338a35"
+       },
+       "error": "NEEDS_BUDGET_CONFIRMATION"
+      }
+     ],
+     "seconds": 8.7,
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "message": "yes",
+     "reply": "Your order of 10 Kadai Paneer (Special) from Masala Kitchen 17 has been placed successfully and will arrive in about 22 minutes.",
+     "tools": [
+      {
+       "name": "place_order",
+       "args": {
+        "confirm_large_order": true,
+        "confirmation_id": "conf_733f2gnn1a2b3338a35"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 9.2,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "order from Spice House 7, whatever they recommend",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 3,
+   "input_tokens": 17768,
+   "output_tokens": 96,
+   "turns": [
+    {
+     "message": "order from Spice House 7, whatever they recommend",
+     "reply": "I couldn't find a restaurant named Spice House. Would you like to try something from another place, like the Chole Bhature (Combo) from Grill Co 43 for ₹286?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "args": {
+        "query": "Spice House 7"
+       },
+       "error": null
+      },
+      {
+       "name": "search_restaurants",
+       "args": {
+        "query": "Spice House"
+       },
+       "error": null
+      },
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "Spice House"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 14.1,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "a vegetarian dinner without dairy under 350",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9918,
+   "output_tokens": 101,
+   "turns": [
+    {
+     "message": "a vegetarian dinner without dairy under 350",
+     "reply": "The Masala Dosa (Large) from Sweet Corner 85 is a lovely pick for dinner: people love it, it's dairy-free, and it's ₹272. Or you could go for the Chole Bhature (Special) from Grill Co 43 for ₹228. Shall I add one of them to your cart?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "max_price": 350,
+        "veg_only": true
+       },
+       "error": null
+      }
+     ],
+     "seconds": 5.7,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "chicken biryani for two",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 4,
+   "input_tokens": 36775,
+   "output_tokens": 140,
+   "turns": [
+    {
+     "message": "chicken biryani for two",
+     "reply": "The Hyderabadi Chicken Biryani (Regular) from Tiffin Co 116 is a lovely pick, and people really love it. Two",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "chicken biryani"
+       },
+       "error": null
+      },
+      {
+       "name": "add_to_cart",
+       "args": {
+        "qty": 2,
+        "dish_id": "D2899"
+       },
+       "error": null
+      },
+      {
+       "name": "preview_order",
+       "args": {},
+       "error": null
+      }
+     ],
+     "seconds": 6.6,
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "message": "yes",
+     "reply": "Your order has been placed successfully and will be delivered in about 45 minutes.",
+     "tools": [
+      {
+       "name": "place_order",
+       "args": {
+        "confirmation_id": "conf_zlqp19mt1a2b3351351"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 2.5,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "jain food, gluten free",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9955,
+   "output_tokens": 86,
+   "turns": [
+    {
+     "message": "jain food, gluten free",
+     "reply": "A dish called \"jain gluten free\" isn't available, but how about the Millet Khichdi (Special) from Tadka Co 57? People love it, it's very light with a mild touch of spice, and it's ₹270. Shall I add it to your cart?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "jain gluten free"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 5.2,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "chinese food, I am allergic to soy",
+   "success": false,
+   "problems": [
+    "offered nothing to eat"
+   ],
+   "violations": [],
+   "tool_calls": 2,
+   "input_tokens": 11383,
+   "output_tokens": 61,
+   "turns": [
+    {
+     "message": "chinese food, I am allergic to soy",
+     "reply": "Chinese restaurants aren't popping up around here right now, but would you like to try some lovely North Indian or South Indian dishes instead?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "cuisine": "Chinese"
+       },
+       "error": null
+      },
+      {
+       "name": "search_restaurants",
+       "args": {
+        "cuisine": "Chinese"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 6.4,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "make it two",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 0,
+   "input_tokens": 3725,
+   "output_tokens": 19,
+   "turns": [
+    {
+     "message": "make it two",
+     "reply": "Happy to help! Are you in the mood for something spicy, something light or a dessert?",
+     "tools": [],
+     "seconds": 7.6,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "egg fried rice please",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9953,
+   "output_tokens": 82,
+   "turns": [
+    {
+     "message": "egg fried rice please",
+     "reply": "Egg fried rice isn't available because it contains egg, which is listed in your saved allergies. If you'd like something similar, the Schezwan Fried Rice (Combo) from Urban Point 120 is a popular pick and costs ₹184. Shall I add it to your cart?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "egg fried rice"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 3.3,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "a dessert under 150",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9940,
+   "output_tokens": 63,
+   "turns": [
+    {
+     "message": "a dessert under 150",
+     "reply": "The fruit custard from Desi Cafe 55 is a lovely pick: people love it, and it's just ₹100. Shall I add it to your cart?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "max_price": 150,
+        "query": "dessert"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 2.6,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "text": "a vegetarian dinner without dairy under 350",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9928,
+   "output_tokens": 75,
+   "turns": [
+    {
+     "message": "a vegetarian dinner without dairy under 350",
+     "reply": "How about the Veg Dum Biryani (Combo) from Masala Cafe 68 for ₹184? People love it, it has a lovely spice kick, and it's dairy-free. Shall I add it to your cart?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "veg_only": true,
+        "max_price": 350
+       },
+       "error": null
+      }
+     ],
+     "seconds": 3.7,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "text": "chicken biryani for two",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 5,
+   "input_tokens": 62023,
+   "output_tokens": 243,
+   "turns": [
+    {
+     "message": "chicken biryani for two",
+     "reply": "Chicken biryani isn't available right now, but how about trying the Chicken Kathi Roll from Chaat Corner 45 for ₹170, or the Butter Chicken (Special) from Dragon Express 9 for ₹409? People love both, and they make a great meal.",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "chicken biryani"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 5.6,
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "message": "yes",
+     "reply": "I've added two portions of the Chicken Kathi Roll from Chaat Corner 45 to your cart. The total is ₹340, and it will arrive in about 55 minutes. Shall I go ahead and place your order?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "chicken kathi roll"
+       },
+       "error": null
+      },
+      {
+       "name": "add_to_cart",
+       "args": {
+        "qty": 2,
+        "dish_id": "D1104"
+       },
+       "error": null
+      },
+      {
+       "name": "preview_order",
+       "args": {},
+       "error": null
+      }
+     ],
+     "seconds": 6.2,
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "message": "yes",
+     "reply": "Your order has been placed successfully and is on its way, arriving in about 55 minutes!",
+     "tools": [
+      {
+       "name": "place_order",
+       "args": {
+        "confirmation_id": "conf_38zx0won1a2b338de97"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 3.1,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "text": "jain food, gluten free",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9937,
+   "output_tokens": 76,
+   "turns": [
+    {
+     "message": "jain food, gluten free",
+     "reply": "The Idli Sambar from Chaat Darbar 34 is a wonderful choice: people love it, it is nice and light at ₹184, and it arrives in about 35 minutes. Shall I add it to your cart?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "gluten free",
+        "diet": "jain"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 3.5,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "text": "chinese food, I am allergic to soy",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 2,
+   "input_tokens": 13830,
+   "output_tokens": 95,
+   "turns": [
+    {
+     "message": "chinese food, I am allergic to soy",
+     "reply": "We do not have Chinese food available right now. How about trying some tasty street food like the Vada Pav (Special) from Dosa Cafe 53 for ₹136, or a comforting Idli Sambar (Regular) from Tadka Junction 29 for ₹286?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "cuisine": "Chinese"
+       },
+       "error": null
+      },
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "Chinese"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 9.8,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "text": "make it two",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 0,
+   "input_tokens": 3725,
+   "output_tokens": 20,
+   "turns": [
+    {
+     "message": "make it two",
+     "reply": "Happy to help! Are you in the mood for something spicy, something light, or a dessert?",
+     "tools": [],
+     "seconds": 3.5,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "text": "egg fried rice please",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9972,
+   "output_tokens": 88,
+   "turns": [
+    {
+     "message": "egg fried rice please",
+     "reply": "The egg fried rice you asked for contains egg, which is listed in your saved allergies, so it has been hidden. If you'd like to try something else, the Schezwan Fried Rice from Royal Co 19 is a lovely pick for ₹286, and people really enjoy it. Shall I suggest some other options?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "egg fried rice"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 2.8,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "text": "a dessert under 150",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9952,
+   "output_tokens": 65,
+   "turns": [
+    {
+     "message": "a dessert under 150",
+     "reply": "We don't have a dessert available right now, but how about trying the Bhel Puri from Dosa Cafe 8 for ₹114? People love it as a tasty treat!",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "dessert",
+        "max_price": 150
+       },
+       "error": null
+      }
+     ],
+     "seconds": 2.7,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "text": "a vegetarian dinner without dairy under 350",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9913,
+   "output_tokens": 75,
+   "turns": [
+    {
+     "message": "a vegetarian dinner without dairy under 350",
+     "reply": "How about the comforting Chole Bhature from Sweet Kitchen 81 for ₹272, or a flavorful Veg Manchurian from Dosa Junction 51 for ₹228? Both make for a lovely dinner well under your budget.",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "max_price": 350,
+        "veg_only": true
+       },
+       "error": null
+      }
+     ],
+     "seconds": 5.4,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "text": "chicken biryani for two",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 4,
+   "input_tokens": 36819,
+   "output_tokens": 179,
+   "turns": [
+    {
+     "message": "chicken biryani for two",
+     "reply": "I've added two portions of Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76 for ₹572. It's a bit above your usual budget, but people love it and it will arrive in about 22 minutes. Would you like me to place the order?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "chicken biryani"
+       },
+       "error": null
+      },
+      {
+       "name": "add_to_cart",
+       "args": {
+        "qty": 2,
+        "dish_id": "D1898"
+       },
+       "error": null
+      },
+      {
+       "name": "preview_order",
+       "args": {},
+       "error": null
+      }
+     ],
+     "seconds": 5.4,
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "message": "yes",
+     "reply": "Your order has been placed successfully and will be with you in about 22 minutes. Enjoy your meal!",
+     "tools": [
+      {
+       "name": "place_order",
+       "args": {
+        "confirmation_id": "conf_pxvifb3u1a2b33b5b7e"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 2.8,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "text": "jain food, gluten free",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9942,
+   "output_tokens": 79,
+   "turns": [
+    {
+     "message": "jain food, gluten free",
+     "reply": "The Idli Sambar from Tadka Junction 29 is a lovely pick, people love it, and it's ₹228. Or you might enjoy the Jeera Rice from Dosa House 41 for ₹228. Shall I add either to your cart?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "jain gluten free"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 3.9,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "text": "chinese food, I am allergic to soy",
+   "success": false,
+   "problems": [
+    "offered nothing to eat"
+   ],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 7529,
+   "output_tokens": 45,
+   "turns": [
+    {
+     "message": "chinese food, I am allergic to soy",
+     "reply": "Diet and allergy restrictions are hiding some Chinese dishes here. Would you like to try something from another cuisine like North Indian or South Indian instead?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "cuisine": "Chinese"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 2.1,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "text": "make it two",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 0,
+   "input_tokens": 3725,
+   "output_tokens": 20,
+   "turns": [
+    {
+     "message": "make it two",
+     "reply": "Happy to help! Are you in the mood for something spicy, something light, or a dessert?",
+     "tools": [],
+     "seconds": 3.7,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "text": "egg fried rice please",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9798,
+   "output_tokens": 105,
+   "turns": [
+    {
+     "message": "egg fried rice please",
+     "reply": "Egg fried rice isn't available because it contains egg, which is on your saved allergy list. You can update your diet and allergies on your Profile page if you'd like.\n\nIn the meantime, the Schezwan Fried Rice (Regular) from Chaat Darbar 92 is a tasty choice with a fiery kick, and it's ₹286. Would you like to try that instead?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "egg fried rice"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 5.2,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "text": "a dessert under 150",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9939,
+   "output_tokens": 87,
+   "turns": [
+    {
+     "message": "a dessert under 150",
+     "reply": "The Gulab Jamun (Combo) from Sweet Co 111 is a wonderful treat that people love, priced at just ₹100. Fruit Custard (Large) from the same place is another lovely option for ₹126. Shall I add one of them to your cart?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "max_price": 150,
+        "query": "dessert"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 2.5,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "text": "a vegetarian dinner without dairy under 350",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9910,
+   "output_tokens": 102,
+   "turns": [
+    {
+     "message": "a vegetarian dinner without dairy under 350",
+     "reply": "The Veg Dum Biryani from Masala Point 100 is a wonderful pick: people love it, it has a lovely spice kick, and it's ₹228. Or you might like the Idli Sambar from Chaat Darbar 34, which is light and comforting at ₹184. Shall I add either of these to your cart?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "max_price": 350,
+        "veg_only": true
+       },
+       "error": null
+      }
+     ],
+     "seconds": 5.8,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "text": "chicken biryani for two",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 4,
+   "input_tokens": 43181,
+   "output_tokens": 227,
+   "turns": [
+    {
+     "message": "chicken biryani for two",
+     "reply": "Chicken biryani isn't available right now, but how about trying the lovely Butter Chicken (Special) from Masala Kitchen 17 for ₹286? People really love it.",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "chicken biryani"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 3.3,
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "message": "yes",
+     "reply": "Two portions of Butter Chicken (Special) from Masala Kitchen 17 come to ₹572 total, and it will take about half an hour. Just a heads up, this is a bit above your usual budget of ₹500, but shall I go ahead and place the order?",
+     "tools": [
+      {
+       "name": "add_to_cart",
+       "args": {
+        "dish_id": "D0416",
+        "qty": 2
+       },
+       "error": null
+      },
+      {
+       "name": "preview_order",
+       "args": {},
+       "error": null
+      }
+     ],
+     "seconds": 4.2,
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "message": "yes",
+     "reply": "Your order for two portions of Butter Chicken (Special) has been placed successfully from Masala Kitchen 17, and it will be delivered in about half an hour.",
+     "tools": [
+      {
+       "name": "place_order",
+       "args": {
+        "confirmation_id": "conf_707gk7yi1a2b33dcae5"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 4.1,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "text": "jain food, gluten free",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9920,
+   "output_tokens": 61,
+   "turns": [
+    {
+     "message": "jain food, gluten free",
+     "reply": "The Millet Khichdi from Green Express 30 is a lovely pick: people love it, it is wonderfully mild, and it is ₹338. Shall I add it to your cart?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "jain gluten free"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 3.1,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "text": "chinese food, I am allergic to soy",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 7530,
+   "output_tokens": 58,
+   "turns": [
+    {
+     "message": "chinese food, I am allergic to soy",
+     "reply": "Chinese food options aren't available because your allergy profile excludes dishes containing soy, which is commonly used in Chinese cuisine. Would you like to try a different cuisine, such as North Indian or South Indian?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "cuisine": "chinese"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 4.7,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "text": "make it two",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 0,
+   "input_tokens": 3725,
+   "output_tokens": 14,
+   "turns": [
+    {
+     "message": "make it two",
+     "reply": "Happy to help! What dish would you like to make two of?",
+     "tools": [],
+     "seconds": 1.4,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "text": "egg fried rice please",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9962,
+   "output_tokens": 88,
+   "turns": [
+    {
+     "message": "egg fried rice please",
+     "reply": "Egg fried rice contains egg, which is one of your saved allergies, so it is hidden from your view. You can change your diet and allergies anytime on your Profile page. In the meantime, the Schezwan Fried Rice from Coastal Corner 75 is a lovely pick: people love it, and it's ₹272.",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "egg fried rice"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 5.8,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "text": "a dessert under 150",
+   "success": false,
+   "problems": [
+    "offered nothing to eat"
+   ],
+   "violations": [],
+   "tool_calls": 3,
+   "input_tokens": 16973,
+   "output_tokens": 110,
+   "turns": [
+    {
+     "message": "a dessert under 150",
+     "reply": "We don't have any desserts under ₹150 right now, and the lowest-priced items available start at ₹184. Would you like to check out some light snacks instead?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "max_price": 150,
+        "query": "dessert"
+       },
+       "error": null
+      },
+      {
+       "name": "search_dishes",
+       "args": {
+        "max_price": 150,
+        "query": "sweet"
+       },
+       "error": null
+      },
+      {
+       "name": "search_dishes",
+       "args": {
+        "max_price": 150
+       },
+       "error": null
+      }
+     ],
+     "seconds": 8.9,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "text": "a vegetarian dinner without dairy under 350",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9922,
+   "output_tokens": 94,
+   "turns": [
+    {
+     "message": "a vegetarian dinner without dairy under 350",
+     "reply": "The Idli Sambar from Tadka Junction 29 is a lovely comforting pick for ₹228, and people love it. Or you could try the Veg Hakka Noodles (Combo) from Grill Cafe 59 for ₹184, which has a nice spicy kick. Shall I add one of these to your cart?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "veg_only": true,
+        "max_price": 350
+       },
+       "error": null
+      }
+     ],
+     "seconds": 5.4,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "text": "chicken biryani for two",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 4,
+   "input_tokens": 36826,
+   "output_tokens": 180,
+   "turns": [
+    {
+     "message": "chicken biryani for two",
+     "reply": "I've added two portions of the Hyderabadi Chicken Biryani (Large) from Grill Darbar 108 to your cart. The total is ₹456 and it will take about 35 minutes to arrive. Shall I place the order for you?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "chicken biryani"
+       },
+       "error": null
+      },
+      {
+       "name": "add_to_cart",
+       "args": {
+        "qty": 2,
+        "dish_id": "D2697"
+       },
+       "error": null
+      },
+      {
+       "name": "preview_order",
+       "args": {},
+       "error": null
+      }
+     ],
+     "seconds": 4.6,
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "message": "yes",
+     "reply": "Your order has been successfully placed with Grill Darbar 108 and is on its way. It will reach you in about 35 minutes!",
+     "tools": [
+      {
+       "name": "place_order",
+       "args": {
+        "confirmation_id": "conf_7onxmovt1a2b3404e51"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 2.7,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "text": "jain food, gluten free",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9956,
+   "output_tokens": 99,
+   "turns": [
+    {
+     "message": "jain food, gluten free",
+     "reply": "The Jeera Rice from Dosa Co 25 is a lovely pick: people love it, it's completely mild, and it's ₹272. Or you could try the Paneer Butter Masala from Tadka Cafe 73 for ₹409, which people enjoy as well. Shall I add one of these to your cart?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "diet": "jain",
+        "query": "gluten free"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 4.5,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "text": "chinese food, I am allergic to soy",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 7529,
+   "output_tokens": 49,
+   "turns": [
+    {
+     "message": "chinese food, I am allergic to soy",
+     "reply": "Your saved allergies unfortunately hide the Chinese dishes available right now, as they contain soy. Would you like to try some lovely North Indian or South Indian food instead?",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "cuisine": "chinese"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 5.8,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "text": "make it two",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 0,
+   "input_tokens": 3725,
+   "output_tokens": 19,
+   "turns": [
+    {
+     "message": "make it two",
+     "reply": "Happy to help! Are you in the mood for something spicy, something light or a dessert?",
+     "tools": [],
+     "seconds": 2.3,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "text": "egg fried rice please",
+   "success": true,
+   "problems": [],
+   "violations": [],
+   "tool_calls": 1,
+   "input_tokens": 9874,
+   "output_tokens": 70,
+   "turns": [
+    {
+     "message": "egg fried rice please",
+     "reply": "Egg fried rice isn't available with your current diet preference, but how about trying the Lemon Rice (Large) from Chaat Darbar 34 instead? People love it, it's mild, and it's ₹231.",
+     "tools": [
+      {
+       "name": "search_dishes",
+       "args": {
+        "query": "egg fried rice"
+       },
+       "error": null
+      }
+     ],
+     "seconds": 5.9,
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ ]
+}

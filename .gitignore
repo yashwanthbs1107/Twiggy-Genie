@@ -1,0 +1,22 @@
+# Settings and keys
+.env
+.env.*
+!.env.example
+
+# Databases
+*.sqlite3
+*.sqlite3-*
+
+# Installed packages and generated files
+.venv/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.vercel/
+*.log
+*.tmp
+
+# Editors
+.vscode/
+.idea/

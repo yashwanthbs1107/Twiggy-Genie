@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twiggy Genie · Trace Logs</title>
+  <style>
+    :root { color-scheme: dark; --bg:#07110d; --panel:#0e1b15; --line:#20352a; --text:#e8f2ec; --muted:#91a99a; --accent:#00c781; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:28px; background:var(--bg); color:var(--text); font:14px/1.5 Inter,system-ui,sans-serif; }
+    main { max-width:1200px; margin:auto; }
+    header { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:22px; }
+    h1 { font-size:24px; margin:0; } p { color:var(--muted); margin:5px 0 0; }
+    button { background:var(--accent); border:0; border-radius:8px; padding:10px 16px; color:#03130b; font-weight:700; cursor:pointer; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    .toolbar { display:flex; gap:10px; align-items:center; padding:14px; border-bottom:1px solid var(--line); }
+    input { min-width:220px; background:#07110d; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:10px; }
+    .status { color:var(--muted); margin-left:auto; }
+    .table-wrap { overflow:auto; }
+    table { width:100%; border-collapse:collapse; min-width:850px; }
+    th,td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+    tr:last-child td { border-bottom:0; }
+    code { color:#8ce8bd; font-size:12px; }
+    .pill { display:inline-block; border-radius:20px; padding:2px 8px; background:#173526; color:#9be9c1; }
+    .pill.error { background:#3b2020; color:#ffaaaa; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; color:#b8c9be; font-size:12px; max-width:360px; }
+    .empty { padding:32px; color:var(--muted); text-align:center; }
+    @media(max-width:650px) { body { padding:16px; } header { align-items:flex-start; flex-direction:column; } .toolbar { flex-wrap:wrap; } input { min-width:100%; } .status { margin-left:0; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Twiggy Genie · Trace Logs</h1><p>Agent decisions, model selection, MCP tool activity and backend API requests.</p></div>
+    <button id="refresh">Refresh logs</button>
+  </header>
+  <section class="panel">
+    <div class="toolbar">
+      <input id="traceFilter" placeholder="Filter by trace ID (optional)" autocomplete="off">
+      <button id="apply">Apply filter</button>
+      <span class="status" id="status">Loading…</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Time</th><th>Trace ID</th><th>Component</th><th>Event</th><th>Status</th><th>Duration</th><th>Details</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="7" class="empty">Loading trace logs…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+const rows = document.getElementById('rows');
+const statusNode = document.getElementById('status');
+function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+async function loadTraces() {
+  const token = localStorage.getItem('twiggy_token');
+  if (!token) { statusNode.textContent = 'Please sign in to Twiggy Genie first.'; rows.innerHTML = '<tr><td colspan="7" class="empty">No login token found. Open the app, sign in, then revisit /traces.html.</td></tr>'; return; }
+  statusNode.textContent = 'Loading…';
+  const traceId = document.getElementById('traceFilter').value.trim();
+  const url = traceId ? `/api/traces?trace_id=${encodeURIComponent(traceId)}&limit=500` : '/api/traces?limit=200';
+  try {
+    const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+    if (response.status === 401) throw new Error('Session expired. Sign in again.');
+    if (!response.ok) throw new Error(`Could not load logs (${response.status}).`);
+    const data = await response.json();
+    const items = data.items || [];
+    statusNode.textContent = `${items.length} events`;
+    if (!items.length) { rows.innerHTML = '<tr><td colspan="7" class="empty">No trace events yet. Send a message in the chat and refresh.</td></tr>'; return; }
+    rows.innerHTML = items.map(item => `<tr>
+      <td>${escapeHtml(item.created_at)}</td><td><code>${escapeHtml(item.trace_id)}</code></td>
+      <td>${escapeHtml(item.component)}</td><td>${escapeHtml(item.event_name)}</td>
+      <td><span class="pill ${item.status === 'error' ? 'error' : ''}">${escapeHtml(item.status)}</span></td>
+      <td>${item.duration_ms == null ? '—' : `${escapeHtml(item.duration_ms)} ms`}</td>
+      <td><pre>${escapeHtml(JSON.stringify(item.details || {}, null, 2))}</pre></td>
+    </tr>`).join('');
+  } catch (error) { statusNode.textContent = error.message; rows.innerHTML = `<tr><td colspan="7" class="empty">${escapeHtml(error.message)}</td></tr>`; }
+}
+document.getElementById('refresh').addEventListener('click', loadTraces);
+document.getElementById('apply').addEventListener('click', loadTraces);
+loadTraces();
+</script>
+</body>
+</html>

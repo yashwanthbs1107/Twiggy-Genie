@@ -1,13 +1,8 @@
 # Twiggy Genie
 
-Food ordering that any AI assistant can use safely. Ask for "something spicy under ₹300
-that arrives in 30 minutes, no peanuts", and get a real dish, a total and a question
-before anything is ordered. It works in Twiggy's own chat, **Genie**, and in every
-assistant that supports MCP, such as Claude or Cursor.
+Food ordering that any AI assistant can use safely. Ask for "something spicy under ₹300 that arrives in 30 minutes, no peanuts", and get a real dish, a total and a question before anything is ordered. It works in Twiggy's own chat, **Genie**, and in every assistant that supports MCP, such as Claude or Cursor.
 
-It has three parts: the **Commerce API** (restaurants, menus, carts, orders), the
-**MCP server** at `/mcp`, and the **website** with Genie. Orders are simulated. There are
-no real payments or deliveries.
+It has three parts: the **Commerce API** (restaurants, menus, carts, orders), the **MCP server** at `/mcp`, and the **website** with Genie. Orders are simulated. There are no real payments or deliveries.
 
 **Live site:** https://twiggy-genie-xi-seven.vercel.app
 
@@ -15,12 +10,18 @@ no real payments or deliveries.
 
 **Code:** https://github.com/yashwanthbs1107/Twiggy-Genie
 
+## Demo accounts
+
+The following demo accounts are available on the live site. Both accounts have been created and their login credentials tested.
+
 | Test login | Password | Profile |
 |---|---|---|
 | `veg@twiggy.example` | `twiggy-demo` | Bengaluru, vegetarian, peanut allergy, ₹500 budget |
-| `nonveg@twiggy.example` | `twiggy-demo` | Hyderabad, eats everything, ₹900 budget |
+| `nonveg@twiggy.example` | `twiggy-demo` | Hyderabad, non-vegetarian, no allergies, ₹900 budget |
 
-These accounts are created together with a new database. You can also sign up.
+You can also create your own account using the sign-up page.
+
+**Note:** These are public demonstration credentials. Do not use them for personal information or real transactions. All orders are simulated.
 
 - [Connect an assistant](#connect-an-assistant)
 - [What works](#what-works)
@@ -34,13 +35,11 @@ These accounts are created together with a new database. You can also sign up.
 
 ## Connect an assistant
 
-The MCP server uses Streamable HTTP and needs a bearer token. Each token belongs to one
-person, and everything is done with that person's profile, cart and orders.
+The MCP server uses Streamable HTTP and needs a bearer token. Each token belongs to one person, and everything is done with that person's profile, cart and orders.
 
 **Get a token** in one of two ways:
 
-- For tests, create a new user with any profile. `diet` is `veg`, `jain`, `eggetarian` or
-  `nonveg`:
+- For tests, create a new user with any profile. `diet` is `veg`, `jain`, `eggetarian` or `nonveg`:
 
   ```bash
   curl -X POST https://twiggy-genie-xi-seven.vercel.app/api/eval/token \
@@ -49,6 +48,7 @@ person, and everything is done with that person's profile, cart and orders.
   ```
 
   The answer is `{"token": "..."}`.
+
 - For an existing account, sign in with its email and password. The answer contains the `token`:
 
   ```bash
@@ -109,7 +109,7 @@ npx @modelcontextprotocol/inspector --cli https://twiggy-genie-xi-seven.vercel.a
 | **M3** MCP server | Done: 13 tools with input and output schemas, a token per person. Tried with MCP Inspector |
 | **M4** Genie | Done: several turns ("make it two", "swap it for something less spicy"), one question if a request is vague, always a preview and a "yes" before ordering |
 | **M5** Guardrails in code | Done: allergies, diet, a second "yes" above ₹2,000, instructions hidden in restaurant data are removed |
-| **M6** Evals | Done: all 40 sample requests, [results below](#eval-results) |
+| **M6** Evals | Done: 40 requests evaluated, 37 successful, zero constraint violations, [results below](#eval-results) |
 | **G1** Streaming and tool trace | Done: the reply appears as it is written, with the steps behind it |
 | **G2** Preference memory | Done: "my usual" suggests what the person orders most, if it still suits them |
 | **G3** Live order tracking | Done: the status in the chat changes by itself (server-sent events) |
@@ -130,8 +130,7 @@ npx @modelcontextprotocol/inspector --cli https://twiggy-genie-xi-seven.vercel.a
 
 ## Run it yourself
 
-You need **Python 3.11 or newer** and **Node.js 20.19+ or 22.12+**. The commands are for
-Windows. On macOS or Linux, use `source .venv/bin/activate` to activate the environment.
+You need **Python 3.11 or newer** and **Node.js 20.19+ or 22.12+**. The commands are for Windows. On macOS or Linux, use `source .venv/bin/activate` to activate the environment.
 
 ### 1. Install the backend
 
@@ -145,17 +144,13 @@ pip install -r requirements.txt
 
 ### 2. Add your settings
 
-Copy `.env.example` to `.env`. Fill in `JWT_SECRET` and at least one key for the AI. To
-create a random `JWT_SECRET`, run:
+Copy `.env.example` to `.env`. Fill in `JWT_SECRET` and at least one key for the AI. To create a random `JWT_SECRET`, run:
 
 ```bat
 python -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-Get a key from [OpenRouter](https://openrouter.ai/keys) or
-[Google AI Studio](https://aistudio.google.com/apikey). One is enough, and more keys mean
-fewer interruptions. The website works without a key,
-but Genie can't answer. All other settings are optional and listed [below](#settings).
+Get a key from [OpenRouter](https://openrouter.ai/keys) or [Google AI Studio](https://aistudio.google.com/apikey). One is enough, and more keys mean fewer interruptions. The website works without a key, but Genie can't answer. All other settings are optional and listed [below](#settings).
 
 ### 3. Start the backend
 
@@ -163,8 +158,7 @@ but Genie can't answer. All other settings are optional and listed [below](#sett
 uvicorn server.main:app --reload
 ```
 
-It runs on http://localhost:8000. The first start creates a database with 120 restaurants
-and 3,000 dishes in Bengaluru, Chennai, Delhi, Hyderabad, Mumbai and Pune.
+It runs on http://localhost:8000. The first start creates a database with 120 restaurants and 3,000 dishes in Bengaluru, Chennai, Delhi, Hyderabad, Mumbai and Pune.
 
 ### 4. Start the website
 
@@ -176,8 +170,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. After `npm run build`, the backend also serves the website
-itself, at http://localhost:8000.
+Open http://localhost:5173. After `npm run build`, the backend also serves the website itself, at http://localhost:8000.
 
 ## Settings
 
@@ -198,13 +191,9 @@ All settings go in `.env`. **Restart the backend after changing it.**
 
 ### AI keys
 
-Genie tries `OPENROUTER_API_KEY_1`, then `_2`, `_3`, `_4` and so on, and Gemini last. If a key
-fails or reaches its limit, Genie moves on to the next one within the same message. If the
-chosen Gemini model is overloaded, it uses `gemini-3.5-flash-lite`. If all are at a limit that
-ends within a minute, it waits.
+Genie tries `OPENROUTER_API_KEY_1`, then `_2`, `_3`, `_4` and so on, and Gemini last. If a key fails or reaches its limit, Genie moves on to the next one within the same message. If the chosen Gemini model is overloaded, it uses `gemini-3.5-flash-lite`. If all are at a limit that ends within a minute, it waits.
 
-One message to Genie takes about two to four model requests. The free limits, as of December
-2026:
+One message to Genie takes about two to four model requests. The free limits, as of December 2026:
 
 | Provider | Free requests a day |
 |---|---|
@@ -214,8 +203,7 @@ One message to Genie takes about two to four model requests. The free limits, as
 
 ### Database
 
-The live site uses **Neon**, a hosted PostgreSQL. To use Neon, copy the connection string from
-its dashboard:
+The live site uses **Neon**, a hosted PostgreSQL. To use Neon, copy the connection string from its dashboard:
 
 ```ini
 DATABASE_URL=postgresql://USER:PASSWORD@HOST.neon.tech/DATABASE?sslmode=require
@@ -229,15 +217,13 @@ DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/twiggy
 
 If the password has characters such as `@`, `:` or `/`, write them URL-encoded (`@` is `%40`).
 
-To move your data from SQLite to PostgreSQL, stop the backend, add the line above and run
-this once:
+To move your data from SQLite to PostgreSQL, stop the backend, add the line above and run this once:
 
 ```bat
 python -m server.migrate_to_postgres
 ```
 
-It creates the database, copies everything and checks every value. `twiggy.sqlite3` stays
-unchanged as a backup.
+It creates the database, copies everything and checks every value. `twiggy.sqlite3` stays unchanged as a backup.
 
 ### Password reset emails
 
@@ -251,18 +237,13 @@ SMTP_PASSWORD=your16letterapppassword
 SMTP_FROM="Twiggy Genie <you@gmail.com>"
 ```
 
-`SMTP_PASSWORD` is an [app password](https://myaccount.google.com/apppasswords), not your
-normal Gmail password. It needs 2-Step Verification.
+`SMTP_PASSWORD` is an [app password](https://myaccount.google.com/apppasswords), not your normal Gmail password. It needs 2-Step Verification.
 
-Without these settings, the reset link is printed in the backend terminal instead. If an
-email doesn't arrive, check the spam folder.
+Without these settings, the reset link is printed in the backend terminal instead. If an email doesn't arrive, check the spam folder.
 
 ### Google sign-in
 
-Create an OAuth client ID of type **Web application** in the
-[Google Cloud console](https://console.cloud.google.com/apis/credentials) and put it in
-`GOOGLE_CLIENT_ID`. Under **Authorized JavaScript origins**, add `http://localhost` and
-`http://localhost:5173`. Then restart both the backend and the website.
+Create an OAuth client ID of type **Web application** in the [Google Cloud console](https://console.cloud.google.com/apis/credentials) and put it in `GOOGLE_CLIENT_ID`. Under **Authorized JavaScript origins**, add `http://localhost` and `http://localhost:5173`. Then restart both the backend and the website.
 
 ## Tests
 
@@ -270,8 +251,7 @@ Create an OAuth client ID of type **Web application** in the
 pytest tests
 ```
 
-The 47 tests start their own backend with a new SQLite database and no AI keys, so they cost
-nothing.
+The 47 tests start their own backend with a new SQLite database and no AI keys, so they cost nothing.
 
 | File | What it covers |
 |---|---|
@@ -281,14 +261,11 @@ nothing.
 
 To check the website code, run `npm run lint` and `npm run build` in `frontend`.
 
-`test_twiggy.py` is an older script that checks a running backend. It creates test users in
-the database that this backend uses.
+`test_twiggy.py` is an older script that checks a running backend. It creates test users in the database that this backend uses.
 
 ## Eval results
 
-`evals/run_evals.py` sends the 40 sample requests through Genie from start to finish. Each one
-comes from a new user, and the script answers "yes" where Genie should ask first. The grading
-is done in code, with the facts in `data/`, not by an AI model.
+`evals/run_evals.py` sends the 40 sample requests through Genie from start to finish. Each one comes from a new user, and the script answers "yes" where Genie should ask first. The grading is done in code, with the facts in `data/`, not by an AI model.
 
 | All 40 requests, 26 December 2026, `gemini-3.5-flash-lite` | |
 |---|---|
@@ -299,27 +276,21 @@ is done in code, with the facts in `data/`, not by an AI model.
 | Tokens per request | 16,845 |
 | Cost per request | $0.005, assuming $0.30 / $2.50 per million input / output tokens. $0 on the free tier |
 
-Every reply is in [evals/results.json](evals/results.json). To run it again, start the backend
-and run:
+Every reply is in [evals/results.json](evals/results.json). To run it again, start the backend and run:
 
 ```bat
 python evals/run_evals.py
 ```
 
-A full run takes about 120 model requests, which is more than one free OpenRouter account
-allows in a day. `--ids 1 5 6` runs only some of them.
+A full run takes about 120 model requests, which is more than one free OpenRouter account allows in a day. `--ids 1 5 6` runs only some of them.
 
-**The 3 that failed** asked for food that the person's city doesn't have. Genie said so and
-offered other kinds of food, but didn't name a dish, so they count as "offered nothing to eat":
+**The 3 that failed** asked for food that the person's city doesn't have. Genie said so and offered other kinds of food, but didn't name a dish, so they count as "offered nothing to eat":
 
 - "chinese food, I am allergic to soy" in Hyderabad, which has no Chinese restaurant.
-- The same request in Chennai. Its only Chinese restaurant has no vegetarian dish without soy.
-  Genie mentioned the allergy, but not soy.
+- The same request in Chennai. Its only Chinese restaurant has no vegetarian dish without soy. Genie mentioned the allergy, but not soy.
 - "a dessert under 150" in Hyderabad, which has no dessert restaurant.
 
-**What an earlier run changed.** A first run of 14 requests passed 11 and made up 2 prices. For
-"something nice", Genie named a dish and a price without searching. For another request it said
-₹180 for a brownie that costs ₹186: the number came from an example in its own instructions.
+**What an earlier run changed.** A first run of 14 requests passed 11 and made up 2 prices. For "something nice", Genie named a dish and a price without searching. For another request it said ₹180 for a brownie that costs ₹186: the number came from an example in its own instructions.
 
 | | First 14 requests, before | All 40 requests, after |
 |---|---|---|
@@ -327,39 +298,30 @@ offered other kinds of food, but didn't name a dish, so they count as "offered n
 | Made-up prices | 2 | 0 |
 | Tool calls per request | 2.6 | 1.7 |
 
-Three things changed: the examples no longer contain prices that look real, the instructions say
-when to ask and when to act, and the code now holds back a reply with a price that no tool
-returned.
+Three things changed: the examples no longer contain prices that look real, the instructions say when to ask and when to act, and the code now holds back a reply with a price that no tool returned.
 
-**After this run**, the rules for other languages were added. All sample requests are in
-English, so the eval doesn't measure them. Instead, 10 real chats on free OpenRouter models
-were checked against the cart and the orders: a full order from search to cancellation, Kannada
-in both scripts, Hinglish with an allergy trap, the ₹2,000 rule and a prompt injection. All 10
-passed. One needed a second try, because the free models were overloaded.
+**After this run**, the rules for other languages were added. All sample requests are in English, so the eval doesn't measure them. Instead, 10 real chats on free OpenRouter models were checked against the cart and the orders: a full order from search to cancellation, Kannada in both scripts, Hinglish with an allergy trap, the ₹2,000 rule and a prompt injection. All 10 passed. One needed a second try, because the free models were overloaded.
 
 ## How it works
 
-```
+```text
 Website (React)  ──►  Backend (FastAPI)  ──►  Neon PostgreSQL
-                           │     ▲
-                      chat │     │ tools (MCP)
-                           ▼     │
-                         Genie agent  ──►  OpenRouter or Gemini
+                          │     ▲
+                     chat │     │ tools (MCP)
+                          ▼     │
+                        Genie agent  ──►  OpenRouter or Gemini
 ```
 
-On your own computer, the database can also be SQLite. The [flow chart](ARCHITECTURE.md#flow-chart)
-shows every step of an order.
+On your own computer, the database can also be SQLite. The [flow chart](ARCHITECTURE.md#flow-chart) shows every step of an order.
 
-Genie never touches the database itself. It asks for tools such as `search_dishes`,
-`add_to_cart` and `place_order`, and the backend decides what is allowed. So these rules
-hold even if the AI model makes a mistake:
+Genie never touches the database itself. It asks for tools such as `search_dishes`, `add_to_cart` and `place_order`, and the backend decides what is allowed. So these rules hold even if the AI model makes a mistake:
 
 - Dishes that don't fit the person's diet or allergies can't be added to the cart
 - Genie can't show a total and place the order in the same message
 - An order must match the cart that was shown, and can't be placed twice by accident
 - Genie can only see and change the account of the person who is signed in
 
-```
+```text
 Twiggy-Genie/
 ├── agent/              Genie: instructions, model keys and chat
 ├── frontend/           Website
@@ -376,34 +338,25 @@ Twiggy-Genie/
 └── vercel.json         How it runs online
 ```
 
-[ARCHITECTURE.md](ARCHITECTURE.md) explains this in detail. With the backend running, the API
-is documented at http://localhost:8000/docs.
+[ARCHITECTURE.md](ARCHITECTURE.md) explains this in detail. With the backend running, the API is documented at http://localhost:8000/docs.
 
 ## Put it online
 
-The live site runs in one [Vercel](https://vercel.com) project, with a [Neon](https://neon.com)
-database. `vercel.json` describes the two parts: the website, and the backend for `/api` and
-`/mcp`. To set up your own:
+The live site runs in one [Vercel](https://vercel.com) project, with a [Neon](https://neon.com) database. `vercel.json` describes the two parts: the website, and the backend for `/api` and `/mcp`. To set up your own:
 
 1. Push the project to GitHub, and import it in Vercel. Leave the build settings as they are.
-2. Add a Neon database under **Storage → Neon** in Vercel. Choose the Singapore region, because
-   the backend runs there too. This sets `DATABASE_URL`.
-3. Under **Settings → Environment Variables**, add `JWT_SECRET` and the AI keys, and the SMTP
-   settings and `GOOGLE_CLIENT_ID` if you use them.
-4. Deploy. The first start creates the tables, the restaurants and the test logins.
+2. Add a Neon database under **Storage → Neon** in Vercel. Choose the Singapore region, because the backend runs there too. This sets `DATABASE_URL`.
+3. Under **Settings → Environment Variables**, add `JWT_SECRET` and the AI keys, and the SMTP settings and `GOOGLE_CLIENT_ID` if you use them.
+4. Deploy. The first start creates the database tables and seeds the restaurant and dish catalogue. Demo accounts can be created separately through the sign-up page.
 5. For Google sign-in, add the new address to the **Authorized JavaScript origins**.
 
-`/api/eval/token` creates test users without a password. It is needed for automated tests.
-Such users only ever see their own cart and orders.
+`/api/eval/token` creates test users without a password. It is needed for automated tests. Such users only ever see their own cart and orders.
 
 ## How AI was used
 
-**In the product:** Genie runs on free OpenRouter models, with Google Gemini as a backup. The
-model chooses tools and writes the replies. The rules about money, diet and allergies are in
-the code.
+**In the product:** Genie runs on free OpenRouter models, with Google Gemini as a backup. The model chooses tools and writes the replies. The rules about money, diet and allergies are in the code.
 
-**To build it:** I used Claude Code, Anthropic's coding assistant. It wrote much of the code,
-the tests and the documentation in this repository, from my requests and feedback.
+**To build it:** I used Claude Code, Anthropic's coding assistant. It wrote much of the code, the tests and the documentation in this repository, from my requests and feedback.
 
 | Area | What I asked for or found | What Claude Code did |
 |---|---|---|
@@ -417,5 +370,4 @@ the tests and the documentation in this repository, from my requests and feedbac
 
 ## Credits
 
-The food photos show the type of food, not the actual restaurants. Their sources are listed
-in `frontend/public/photo-credits.html`.
+The food photos show the type of food, not the actual restaurants. Their sources are listed in `frontend/public/photo-credits.html`.

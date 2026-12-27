@@ -9,7 +9,11 @@ It has three parts: the **Commerce API** (restaurants, menus, carts, orders), th
 **MCP server** at `/mcp`, and the **website** with Genie. Orders are simulated. There are
 no real payments or deliveries.
 
-**Live:** LIVE_LINK
+**Live site:** https://twiggy-genie-xi-seven.vercel.app
+
+**MCP server:** https://twiggy-genie-xi-seven.vercel.app/mcp
+
+**Code:** https://github.com/yashwanthbs1107/Twiggy-Genie
 
 | Test login | Password | Profile |
 |---|---|---|
@@ -39,7 +43,7 @@ person, and everything is done with that person's profile, cart and orders.
   `nonveg`:
 
   ```bash
-  curl -X POST LIVE_LINK/api/eval/token \
+  curl -X POST https://twiggy-genie-xi-seven.vercel.app/api/eval/token \
     -H "Content-Type: application/json" \
     -d '{"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500}'
   ```
@@ -48,7 +52,7 @@ person, and everything is done with that person's profile, cart and orders.
 - For an existing account, sign in with its email and password. The answer contains the `token`:
 
   ```bash
-  curl -X POST LIVE_LINK/api/auth/login \
+  curl -X POST https://twiggy-genie-xi-seven.vercel.app/api/auth/login \
     -H "Content-Type: application/json" \
     -d '{"email": "veg@twiggy.example", "password": "twiggy-demo"}'
   ```
@@ -56,7 +60,7 @@ person, and everything is done with that person's profile, cart and orders.
 **MCP Inspector**, to look at the tools and try them:
 
 ```bash
-npx @modelcontextprotocol/inspector --cli LIVE_LINK/mcp --transport http \
+npx @modelcontextprotocol/inspector --cli https://twiggy-genie-xi-seven.vercel.app/mcp --transport http \
   --header "Authorization: Bearer YOUR_TOKEN" --method tools/list
 ```
 
@@ -66,7 +70,7 @@ npx @modelcontextprotocol/inspector --cli LIVE_LINK/mcp --transport http \
 {
   "mcpServers": {
     "twiggy": {
-      "url": "LIVE_LINK/mcp",
+      "url": "https://twiggy-genie-xi-seven.vercel.app/mcp",
       "headers": { "Authorization": "Bearer YOUR_TOKEN" }
     }
   }
@@ -80,7 +84,7 @@ npx @modelcontextprotocol/inspector --cli LIVE_LINK/mcp --transport http \
   "mcpServers": {
     "twiggy": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "LIVE_LINK/mcp", "--header", "Authorization:${TOKEN}"],
+      "args": ["-y", "mcp-remote", "https://twiggy-genie-xi-seven.vercel.app/mcp", "--header", "Authorization:${TOKEN}"],
       "env": { "TOKEN": "Bearer YOUR_TOKEN" }
     }
   }
@@ -119,7 +123,8 @@ npx @modelcontextprotocol/inspector --cli LIVE_LINK/mcp --transport http \
 |---|---|
 | Website | React 19, TypeScript, Vite, TanStack Query |
 | Backend | Python, FastAPI |
-| Database | PostgreSQL, or SQLite with no setup |
+| Database | [Neon](https://neon.com) (hosted PostgreSQL) for the live site. On your own computer: SQLite with no setup, or any PostgreSQL |
+| Hosting | [Vercel](https://vercel.com), for the website and the backend |
 | AI | OpenRouter free models, with Google Gemini as a backup |
 | Genie's tools | MCP (Model Context Protocol) |
 
@@ -130,9 +135,9 @@ Windows. On macOS or Linux, use `source .venv/bin/activate` to activate the envi
 
 ### 1. Install the backend
 
-In the project folder:
-
 ```bat
+git clone https://github.com/yashwanthbs1107/Twiggy-Genie.git
+cd Twiggy-Genie
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
@@ -184,7 +189,7 @@ All settings go in `.env`. **Restart the backend after changing it.**
 | `OPENROUTER_API_KEY`, `OPENROUTER_API_KEY_1` to `_9` | OpenRouter keys, tried in this order | |
 | `GEMINI_API_KEY` | Used when no OpenRouter key can answer | |
 | `GEMINI_MODEL` | Gemini model to use | `gemini-3.8-flash` |
-| `DATABASE_URL` | PostgreSQL address. Without it, SQLite is used | |
+| `DATABASE_URL` | PostgreSQL address, for example from Neon. Without it, SQLite is used | |
 | `DB_PATH` | SQLite file | `twiggy.sqlite3` |
 | `GOOGLE_CLIENT_ID` | Needed for Google sign-in | |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Account that sends password reset emails | port `587` |
@@ -207,7 +212,16 @@ One message to Genie takes about two to four model requests. The free limits, as
 | Gemini, `gemini-3.8-flash` | 20 |
 | Gemini, `gemini-3.5-flash-lite` | 500 |
 
-### PostgreSQL
+### Database
+
+The live site uses **Neon**, a hosted PostgreSQL. To use Neon, copy the connection string from
+its dashboard:
+
+```ini
+DATABASE_URL=postgresql://USER:PASSWORD@HOST.neon.tech/DATABASE?sslmode=require
+```
+
+A PostgreSQL on your own computer works too:
 
 ```ini
 DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/twiggy
@@ -326,12 +340,15 @@ passed. One needed a second try, because the free models were overloaded.
 ## How it works
 
 ```
-Website (React)  ──►  Backend (FastAPI)  ──►  PostgreSQL or SQLite
+Website (React)  ──►  Backend (FastAPI)  ──►  Neon PostgreSQL
                            │     ▲
                       chat │     │ tools (MCP)
                            ▼     │
                          Genie agent  ──►  OpenRouter or Gemini
 ```
+
+On your own computer, the database can also be SQLite. The [flow chart](ARCHITECTURE.md#flow-chart)
+shows every step of an order.
 
 Genie never touches the database itself. It asks for tools such as `search_dishes`,
 `add_to_cart` and `place_order`, and the backend decides what is allowed. So these rules
@@ -364,12 +381,13 @@ is documented at http://localhost:8000/docs.
 
 ## Put it online
 
-Everything runs in one [Vercel](https://vercel.com) project. `vercel.json` describes the two
-parts: the website, and the backend for `/api` and `/mcp`.
+The live site runs in one [Vercel](https://vercel.com) project, with a [Neon](https://neon.com)
+database. `vercel.json` describes the two parts: the website, and the backend for `/api` and
+`/mcp`. To set up your own:
 
 1. Push the project to GitHub, and import it in Vercel. Leave the build settings as they are.
-2. Add a PostgreSQL database, for example **Storage → Neon** in Vercel. Choose the Singapore
-   region, because the backend runs there too. This sets `DATABASE_URL`.
+2. Add a Neon database under **Storage → Neon** in Vercel. Choose the Singapore region, because
+   the backend runs there too. This sets `DATABASE_URL`.
 3. Under **Settings → Environment Variables**, add `JWT_SECRET` and the AI keys, and the SMTP
    settings and `GOOGLE_CLIENT_ID` if you use them.
 4. Deploy. The first start creates the tables, the restaurants and the test logins.

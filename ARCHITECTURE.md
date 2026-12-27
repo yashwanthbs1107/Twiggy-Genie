@@ -3,7 +3,10 @@
 How Twiggy Genie is built, how its parts work together, and where to change things.
 For installation and settings, see the [README](README.md).
 
+**Live site:** https://twiggy-genie-xi-seven.vercel.app · **Code:** https://github.com/yashwanthbs1107/Twiggy-Genie
+
 - [Overview](#overview)
+- [Flow chart](#flow-chart)
 - [Code layout](#code-layout)
 - [What happens in a chat](#what-happens-in-a-chat)
 - [Choosing an AI model](#choosing-an-ai-model)
@@ -41,10 +44,13 @@ flowchart LR
     site -->|"message in,<br/>live events out"| chat
     other -->|"MCP, with the<br/>person's token"| mcp
     chat --> models["OpenRouter,<br/>then Gemini"]
-    services --> db[("PostgreSQL<br/>or SQLite")]
+    services --> db[("Neon<br/>PostgreSQL")]
     services --> mail["Email (SMTP)"]
     services --> google["Google sign-in"]
 ```
+
+The live site runs on Vercel, with a Neon database. On your own computer, SQLite works without
+any setup.
 
 Three ideas shape the design:
 
@@ -54,6 +60,55 @@ Three ideas shape the design:
    request and refuses what isn't allowed, whatever the model says.
 3. **Everything belongs to a person.** Each request carries a login token, and the backend
    takes the person's identity from that token only.
+
+## Flow chart
+
+An order from the first message to the delivery. Blue is the person, yellow is decided by the
+AI model, and green is checked in code, where the model can't get around it.
+
+```mermaid
+flowchart TD
+    start(["Person: something spicy<br/>under ₹300, no peanuts"]) --> where{"Where?"}
+    where -->|"Twiggy website"| genie["Genie reads the message"]
+    where -->|"Claude, Cursor or<br/>another assistant"| token
+    genie --> clear{"Enough to go on?"}
+    clear -->|no| ask["Asks one short question"]
+    ask -->|"person answers"| genie
+    clear -->|yes| token{"Valid token?"}
+
+    token -->|no| refused(["Refused: 401"])
+    token -->|yes| search["search_dishes<br/>city, price, spice, delivery time"]
+    search --> safe{"Fits diet<br/>and allergies?"}
+    safe -->|no| hidden["Left out,<br/>with the reason"]
+    safe -->|yes| cart["add_to_cart"]
+    hidden -->|"something else"| search
+
+    cart --> preview["preview_order<br/>saves the total, gives a confirmation id"]
+    preview --> yes{"Person says yes?"}
+    yes -->|"wants a change"| cart
+    yes -->|yes| place["place_order<br/>with the confirmation id"]
+
+    place --> id{"Id real, theirs, unused<br/>and under 5 minutes old?"}
+    id -->|no| preview
+    id -->|yes| large{"Above ₹2,000?"}
+    large -->|yes| second{"Person says yes<br/>a second time?"}
+    second -->|no| cart
+    second -->|yes| again
+    large -->|no| again{"Restaurant open, cart unchanged,<br/>diet and allergies still fit?"}
+    again -->|no| cart
+    again -->|yes| saved[("Neon: order saved,<br/>cart emptied")]
+
+    saved --> track["Live tracking<br/>PLACED, ACCEPTED, PREPARING,<br/>OUT_FOR_DELIVERY"]
+    track --> done(["DELIVERED"])
+    track -->|"cancelled before PREPARING"| cancelled(["CANCELLED"])
+
+    classDef person fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef model fill:#fef3c7,stroke:#d97706,color:#111
+    classDef code fill:#dcfce7,stroke:#16a34a,color:#111
+    class start,where,yes,second person
+    class genie,clear,ask model
+    class token,refused,search,safe,hidden,cart,preview,place,id,large,again,saved,track,done,cancelled code
+```
 
 ## Code layout
 
@@ -305,11 +360,68 @@ erDiagram
     users ||--o{ conversations : has
     conversations ||--o{ conversation_messages : contains
     users ||--o{ password_resets : requests
+
+    users {
+        text id PK
+        text email UK
+        text password_hash
+        text city
+        text diet
+        text allergens
+        int budget
+    }
+    restaurants {
+        text id PK
+        text name
+        text city
+        text cuisine
+        text open_hours
+        float rating
+    }
+    dishes {
+        text id PK
+        text restaurant_id FK
+        text name
+        text veg_type
+        text allergens
+        int spice_level
+        int price
+        int prep_minutes
+    }
+    carts {
+        text id PK
+        text user_id FK
+        text restaurant_id FK
+    }
+    cart_items {
+        text id PK
+        text cart_id FK
+        text dish_id FK
+        int qty
+    }
+    order_previews {
+        text id PK "the confirmation id"
+        text user_id FK
+        text items_json
+        int total
+        text expires_at
+        int used
+    }
+    orders {
+        text id PK
+        text user_id FK
+        text items_json
+        int total
+        text status
+        text placed_at
+    }
 ```
 
-`chat_memory` and `trace_logs` also exist, without a link to other tables.
+The most important columns are shown. `chat_memory` and `trace_logs` also exist, without a link
+to other tables.
 
-- **Two databases, one code base.** Queries are written for SQLite. `postgres.py` translates
+- **Neon online, SQLite or PostgreSQL locally.** `DATABASE_URL` decides which one is used. Neon is
+  hosted PostgreSQL, so it needs no code of its own. Queries are written for SQLite. `postgres.py` translates
   the few differences, so services don't need to know which one is used. Never write a `%`
   inside a query. Pass it as a parameter, because PostgreSQL's driver gives it a meaning.
 - **One transaction at a time.** SQLite uses its write lock and PostgreSQL an advisory lock,
@@ -346,10 +458,13 @@ flowchart LR
     fn --> ai["OpenRouter,<br/>Gemini"]
 ```
 
-`vercel.json` describes both parts, which share one address. Each request can reach a
+The live site is https://twiggy-genie-xi-seven.vercel.app. `vercel.json` describes both
+parts, which share one address. Each request can reach a
 different copy of the backend, so nothing a person needs is kept in memory:
 
-- Carts, order previews, chats and Genie's memory are in the database.
+- Carts, order previews, chats and Genie's memory are in the Neon database.
+- Neon closes connections that are idle and shares them between servers. So each connection is
+  checked before use, and nothing is left behind on one (`server/postgres.py`).
 - The order status is worked out from the time, so no background job is needed.
 - Vercel ends requests after 5 minutes. The order stream stops after 4, and the website opens
   a new one.
@@ -376,7 +491,7 @@ Which key answered, and why others failed, is only printed in the backend termin
 | **Genie's instructions are one long text** for every message | Simple to read and change in one place | About 5,500 tokens per model request, tools included |
 | **Free models first, Gemini as a backup** | Costs nothing, and one provider's failure isn't the end | Speed and style vary, and free limits are low |
 | **One transaction at a time** | Rules such as "a preview works once" hold without complicated locking | Limits how many orders can be placed at the same moment |
-| **SQLite and PostgreSQL** | Starts without any setup, and still runs online | Queries may only use what both understand |
+| **Neon online, SQLite as the local default** | Neon needs no server of our own, and SQLite starts without any setup | Queries may only use what both understand |
 
 ## Known limits
 
